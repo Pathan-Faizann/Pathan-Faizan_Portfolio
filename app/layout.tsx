@@ -68,6 +68,9 @@ export const metadata: Metadata = {
     icon: [{ url: "/pf-logo.png", type: "image/png" }],
     apple: [{ url: "/pf-logo.png", type: "image/png" }],
   },
+  verification: {
+    google: "OqJbv2RNZhV9lhwNP6fp34xC3KRIBt7xRc6T5a8a81A",
+  },
 };
 
 export default function RootLayout({
