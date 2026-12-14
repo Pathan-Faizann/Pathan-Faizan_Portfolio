@@ -199,11 +199,11 @@ export default function Navbar() {
   };
 
   const navItems = [
-    { label: "About", id: "about" },
-    { label: "Projects", id: "projects" },
-    { label: "Experience", id: "experience" },
-    { label: "Skills", id: "skills" },
-    { label: "Contact", id: "contact" },
+    { label: "About", id: "about", href: "#works" },
+    { label: "Projects", id: "projects", href: "#works" },
+    { label: "Experience", id: "experience", href: "#experience" },
+    { label: "Skills", id: "skills", href: "#skills" },
+    { label: "Contact", id: "contact", href: "#contact" },
   ];
 
   // Animation variants
@@ -307,15 +307,22 @@ export default function Navbar() {
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="relative z-10 flex items-center gap-8 lg:gap-12 pointer-events-auto ml-auto">
+          <nav
+            aria-label="Primary navigation"
+            className="relative z-10 flex items-center gap-8 lg:gap-12 pointer-events-auto ml-auto"
+          >
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.id);
+                }}
                 className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#888888] hover:text-[#f5f5f5] transition-colors cursor-pointer"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </nav>
         </div>
@@ -395,8 +402,12 @@ export default function Navbar() {
             >
               {navItems.map((item, index) => (
                 <motion.div key={item.id} variants={navItemVariants}>
-                  <button
-                    onClick={() => handleMobileNavClick(item.id)}
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleMobileNavClick(item.id);
+                    }}
                     className="group flex items-center justify-between w-full py-2.5! border-b! border-white/[0.06]! text-left transition-all duration-300 active:scale-[0.98] cursor-pointer"
                   >
                     <div className="flex items-center gap-4! sm:gap-6!">
@@ -407,10 +418,7 @@ export default function Navbar() {
                         {item.label}
                       </span>
                     </div>
-                    {/* <span className="text-[#555555] group-hover:text-white group-hover:translate-x-1.5! transition-all duration-300">
-                      <RiArrowRightWideLine className="text-2xl" />
-                    </span> */}
-                  </button>
+                  </a>
                 </motion.div>
               ))}
             </motion.nav>

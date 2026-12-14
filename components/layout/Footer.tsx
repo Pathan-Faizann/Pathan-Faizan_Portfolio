@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
 export default function Footer() {
   const [time, setTime] = useState<string>("");
@@ -50,12 +49,12 @@ export default function Footer() {
       <div className="max-w-[1400px] w-full flex flex-col justify-between h-full">
         {/* Massive Typographic Call to Action */}
         <div className="mb-20 md:mb-32">
-          <span className="text-xs uppercase tracking-[0.3em] text-[#888888] block mb-6">
-            Get in touch
-          </span>
-          <h2 className="font-display text-4xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none uppercase max-w-4xl">
-            LET'S SHAPE THE DIGITAL FUTURE.
+          <h2 className="text-xs uppercase tracking-[0.3em] text-[#888888] block mb-6">
+            Contact &amp; Inquiries
           </h2>
+          <p className="font-display text-4xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none uppercase max-w-4xl">
+            LET&apos;S SHAPE THE DIGITAL FUTURE.
+          </p>
         </div>
 
         {/* Footer Meta & Grid */}
@@ -108,7 +107,7 @@ export default function Footer() {
                 LinkedIn
               </a>
               <a
-                href="/Faizan-CV.pdf"
+                href="/Faizan-Resume-Full-Stack.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#f5f5f5] transition-colors"
@@ -135,7 +134,7 @@ export default function Footer() {
               {time || "00:00:00 AM"}
             </span>
             <span className="text-[10px] tracking-wide text-[#555555] uppercase mt-2">
-              © {new Date().getFullYear()} FAIZAN. ALL RIGHTS RESERVED.
+              © {new Date().getFullYear()} FAIZAN PATHAN. ALL RIGHTS RESERVED.
             </span>
           </div>
         </div>

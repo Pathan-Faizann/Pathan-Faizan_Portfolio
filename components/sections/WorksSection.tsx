@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { PARALLAX_IMAGES } from "@/components/zoom-parallax/constants";
 
 /**
@@ -112,21 +112,23 @@ const PROJECTS = [
 ];
 
 const ABOUT_PARA_1 =
-  "Building modern digital experiences with a strong focus on quality, performance, and thoughtful execution.";
+  "Building modern full-stack digital experiences with React.js, Next.js, TypeScript, and Node.js.";
 const ABOUT_PARA_2 =
-  "Experienced working on live client projects, collaborating across teams, and transforming ideas into reliable products.";
+  "Faizan Pathan — Full Stack Web Developer in India experienced working on live client projects, PostgreSQL, MongoDB, and transforming ideas into reliable products.";
+
+const emptySubscribe = () => () => { };
 
 export default function WorksSection() {
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const collageRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const mobileAboutRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -364,20 +366,19 @@ export default function WorksSection() {
 
                     {img.content === "about" && (
                       <div className="flex h-full w-full items-start text-[#ECECEC] select-none">
-                        <span className="whitespace-nowrap font-display text-xs sm:text-sm md:text-[clamp(1.35rem,2.25vw,2.75rem)] font-[100] uppercase leading-none tracking-[0.18em]">
+                        <h2 className="whitespace-nowrap font-display text-xs sm:text-sm md:text-[clamp(1.35rem,2.25vw,2.75rem)] font-[100] uppercase leading-none tracking-[0.18em]">
                           [ ABOUT ]
-                        </span>
+                        </h2>
                       </div>
                     )}
 
                     {img.content === "statement" && (
                       <div className="flex h-full w-full items-center text-[#ECECEC] select-none">
                         <p className="w-full md:w-[min(30vw,calc(100vw-4rem))]! text-[11px] sm:text-xs md:text-[clamp(1rem,1.65vw,1.45rem)] lg:pb-18! font-thin! leading-tight md:leading-[1.2] tracking-[0.01em]">
-                          Building modern digital experiences with a strong
-                          focus on quality, performance, and thoughtful
-                          execution. Experienced working on live client
-                          projects, collaborating across teams, and transforming
-                          ideas into reliable products.
+                          Faizan Pathan — Full Stack Web Developer building
+                          modern digital experiences with Next.js, React.js,
+                          TypeScript, Node.js, PostgreSQL, and MongoDB. Focused
+                          on quality, performance, and reliable execution.
                         </p>
                       </div>
                     )}
@@ -467,24 +468,28 @@ export default function WorksSection() {
                       fill
                       sizes="(max-width: 1024px) 100vw, 60vw"
                       priority={index === 0}
-                      className="object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-[1500ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
+                      className={`object-cover ${
+                        project.id === "darsh-industrial-parks"
+                          ? "object-left origin-left"
+                          : ""
+                      } grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-[1500ms] ease-[cubic-bezier(0.76,0,0.24,1)]`}
                     />
                   </div>
 
                   {/* Project Info */}
                   <div className="lg:col-span-5 flex flex-col justify-center h-full lg:pl-12">
                     {/* Industry */}
-                    <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#7f7f7f] mb-2 sm:mb-4">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#7f7f7f] mb-2! sm:mb-4!">
                       {project.industry}
                     </span>
 
                     {/* Project Name */}
-                    <h3 className="font-display text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tight text-[#f5f5f5] leading-[0.95] mb-3 sm:mb-6">
+                    <h3 className="font-display text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tight text-[#f5f5f5] leading-[0.95] mb-3! sm:mb-4!">
                       {project.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="max-w-md text-sm md:text-[15px] leading-normal text-[#8c8c8c] my-3 sm:my-10">
+                    <p className="max-w-md text-sm md:text-[15px] leading-normal text-[#8c8c8c] my-3! sm:my-10!">
                       {project.description}
                     </p>
 
@@ -515,9 +520,9 @@ export default function WorksSection() {
           id="about-mobile"
           className="px-6! py-14! border-b border-[#1c1c1c]/60! max-w-xl! mx-auto!"
         >
-          <span className="about-badge text-[11px] font-mono uppercase tracking-[0.25em]! text-[#888888] block mb-3! will-change-transform">
+          <h2 className="about-badge text-[11px] font-mono uppercase tracking-[0.25em]! text-[#888888] block mb-3! will-change-transform">
             [ ABOUT ]
-          </span>
+          </h2>
           <p className="text-lg sm:text-xl font-display font-semibold text-[#f5f5f5] leading-snug mb-4!">
             {ABOUT_PARA_1.split(" ").map((word, i) => (
               <span
@@ -591,7 +596,9 @@ export default function WorksSection() {
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"
                   priority={index === 0}
-                  className="object-cover"
+                  className={`object-cover ${
+                    project.id === "darsh-industrial-parks" ? "object-left" : ""
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
               </div>

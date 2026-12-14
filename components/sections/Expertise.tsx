@@ -88,9 +88,9 @@ export default function Expertise() {
             <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#888888] block mb-2">
               03 / CAPABILITIES
             </span>
-            <h3 className="font-display text-2xl font-bold tracking-tight uppercase text-[#f5f5f5] mb-6">
+            <h2 className="font-display text-2xl font-bold tracking-tight uppercase text-[#f5f5f5] mb-6">
               EXPERT SERVICES
-            </h3>
+            </h2>
             <p className="text-sm font-mono uppercase text-[#888888] tracking-widest leading-relaxed max-w-xs">
               Meticulously building performant solutions for discerning clients.
             </p>
@@ -121,9 +121,9 @@ export default function Expertise() {
                     <span className="font-mono text-xs text-[#555555]">
                       {item.num}
                     </span>
-                    <h4 className="font-display text-xl md:text-3xl font-black uppercase tracking-tight text-[#f5f5f5]">
+                    <h3 className="font-display text-xl md:text-3xl font-black uppercase tracking-tight text-[#f5f5f5]">
                       {item.title}
-                    </h4>
+                    </h3>
                   </div>
 
                   {/* Expand indicators */}

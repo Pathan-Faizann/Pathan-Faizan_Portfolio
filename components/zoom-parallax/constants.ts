@@ -36,7 +36,7 @@ export const PARALLAX_IMAGES: ParallaxImageConfig[] = [
   {
     id: "top-right",
     src: "/about-2.jpeg",
-    alt: "Nordic Editorial Visuals - Page Spread",
+    alt: "Minimalist monochrome editorial design spread",
     className:
       "absolute z-10 overflow-hidden border border-white/5 shadow-xl " +
       "w-[22vw] h-[18vh] left-[70vw] top-[8vh] " +
@@ -84,7 +84,7 @@ export const PARALLAX_IMAGES: ParallaxImageConfig[] = [
   {
     id: "bottom-left",
     src: "/aboutvud.mp4",
-    alt: "Looping left-side video",
+    alt: "Ambient monochrome motion video of creative web engineering",
     // content: "manifesto",
     className:
       "absolute z-10 " +
@@ -100,7 +100,7 @@ export const PARALLAX_IMAGES: ParallaxImageConfig[] = [
   {
     id: "bottom-right",
     src: "/about-new.png",
-    alt: "Aurelia Luxury Residences - Architectural Detail",
+    alt: "Minimalist monochrome architectural detail",
     className:
       "absolute z-10 scale-50 overflow-hidden border border-white/5 shadow-xl brightness-[200]" +
       "w-[25vw] h-[20vh] left-[63vw] top-[68vh] " +

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 
 const SKILL_CATEGORIES = [
   {
@@ -28,7 +28,7 @@ const SKILL_CATEGORIES = [
     number: "02",
     title: "Backend & Database",
     highlight: "APIs & Persistence",
-    count: "7 Technologies",
+    count: "8 Technologies",
     description:
       "Architecting scalable server-side systems, RESTful microservices, secure authentication, and robust relational & NoSQL databases.",
     skills: [

@@ -1,94 +1,85 @@
-"use client";
+import type { Metadata } from "next";
+import HomeClient from "@/components/layout/HomeClient";
+import {
+  PERSON_ALTERNATE_NAME,
+  PERSON_COMPANY,
+  PERSON_EDUCATION,
+  PERSON_EMAIL,
+  PERSON_JOB_TITLE,
+  PERSON_NAME,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_PROFILES,
+  VERIFIED_SKILLS,
+} from "@/lib/seo";
 
-import React, { useRef, useState } from "react";
-import CinematicLoader from "@/components/loader/CinematicLoader";
-import Navbar from "@/components/layout/Navbar";
-import Hero, { HeroHandle } from "@/components/sections/Hero";
-import WorksSection from "@/components/sections/WorksSection";
-import { useSmoothScroll } from "@/components/layout/SmoothScroll";
-
-import ExperienceSection from "@/components/sections/ExperienceSection";
-import { Skills } from "@/components/sections/Skills";
-import Expertise from "@/components/sections/Expertise";
-import Footer from "@/components/layout/Footer";
+export const metadata: Metadata = {
+  title: {
+    absolute: SITE_TITLE,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
-  const [loaderDone, setLoaderDone] = useState(false);
-  const [isSettled, setIsSettled] = useState(false);
-  const { unlockScroll } = useSmoothScroll();
-
-  /**
-   * heroTitleRef — points to the <h1> inside HeroTitle.
-   * Passed into both CinematicLoader (to measure morph destination)
-   * and Hero (so HeroTitle can attach to it via its own forwardRef chain).
-   */
-  const heroTitleRef = useRef<HTMLHeadingElement>(null);
-
-  /**
-   * heroRef — lets us call hero.playEntrance() the moment the
-   * loader morph completes, kicking off the portrait / subtitle reveal.
-   */
-  const heroRef = useRef<HeroHandle>(null);
-
-  const handleLoaderComplete = () => {
-    setLoaderDone(true);
-    // Trigger hero entrance animations (portrait, subtitle, scroll indicator)
-    // Unlock scrolling only after hero page has completely settled
-    let unlocked = false;
-    const safeUnlock = () => {
-      if (!unlocked) {
-        unlocked = true;
-        setIsSettled(true);
-        unlockScroll();
-      }
-    };
-
-    if (heroRef.current) {
-      heroRef.current.playEntrance(safeUnlock);
-    } else {
-      safeUnlock();
-    }
-
-    // Fallback safety timeout in case entrance animation is interrupted or skipped
-    setTimeout(safeUnlock, 2500);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: PERSON_NAME,
+        alternateName: PERSON_ALTERNATE_NAME,
+        url: `${SITE_URL}/`,
+        image: `${SITE_URL}/me.jpeg`,
+        jobTitle: PERSON_JOB_TITLE,
+        description: SITE_DESCRIPTION,
+        email: `mailto:${PERSON_EMAIL}`,
+        address: {
+          "@type": "PostalAddress",
+          addressCountry: "IN",
+        },
+        worksFor: {
+          "@type": "Organization",
+          name: PERSON_COMPANY,
+        },
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "degree",
+          name: PERSON_EDUCATION,
+        },
+        sameAs: [SOCIAL_PROFILES.linkedin, SOCIAL_PROFILES.github],
+        knowsAbout: [...VERIFIED_SKILLS],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: "Faizan Pathan Portfolio",
+        description: SITE_DESCRIPTION,
+        inLanguage: "en",
+        author: {
+          "@id": `${SITE_URL}/#person`,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#person`,
+        },
+      },
+    ],
   };
 
   return (
     <>
-      {/* Loader — unmounts after its exit animation finishes */}
-      {!loaderDone && (
-        <CinematicLoader
-          heroTitleRef={heroTitleRef}
-          onComplete={handleLoaderComplete}
-        />
-      )}
-
-      {/* Full page — strictly bounded to 100vh until settled, then expands to full scrollable length */}
-      <div
-        className={`homepage-content min-h-screen w-full flex flex-col bg-[#050505] ${
-          !isSettled ? "h-screen max-h-screen overflow-hidden" : ""
-        }`}
-      >
-        <Navbar />
-        <main className="flex-1 w-full">
-          <Hero ref={heroRef} titleRef={heroTitleRef} />
-          {/* <Philosophy /> */}
-          {/*
-           * WorksSection replaces both ZoomParallax + SelectedWorks.
-           * ONE pinned container, ONE GSAP timeline:
-           *   Phase 1 → collage zoom (same as original ZoomParallax)
-           *   Phase 2 → horizontal project panels slide over the frozen PROJECTS card
-           * Zero section jump. Zero visual cut.
-           */}
-          <WorksSection />
-          {/* Experience — independent section, starts after Selected Works unpins */}
-          <ExperienceSection />
-
-          <Skills />
-          <Expertise />
-        </main>
-        <Footer />
-      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <HomeClient />
     </>
   );
 }

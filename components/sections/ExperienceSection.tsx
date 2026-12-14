@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 
 interface ExperienceItem {
@@ -162,11 +163,12 @@ export default function ExperienceSection() {
 
                 {/* MOBILE ONLY INLINE IMAGE */}
                 <div className="mt-4 sm:mt-6 lg:hidden w-full aspect-[16/10] sm:aspect-[16/9] max-w-[500px] rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/80 shadow-2xl relative group">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={item.img}
-                    alt={`${item.company} screenshot`}
-                    className={`w-full h-full ${index === 1
+                    alt={`${item.company} — ${item.role}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 500px"
+                    className={`${index === 1
                       ? "object-contain scale-125 p-4 sm:p-6 bg-neutral-950"
                       : "object-contain"
                       } grayscale contrast-[1.05] brightness-[0.9] group-hover:grayscale-0 transition-all duration-500`}
@@ -190,11 +192,12 @@ export default function ExperienceSection() {
                   style={{ transform: "translateZ(0)" }}
                 >
                   {/* Static Image */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={item.img}
-                    alt={`${item.company} screenshot`}
-                    className={`w-full lg:object-cover h-full grayscale contrast-[1.05] brightness-[0.9] hover:grayscale-0 transition-all duration-700`}
+                    alt={`${item.company} — ${item.role}`}
+                    fill
+                    sizes="460px"
+                    className="lg:object-cover grayscale contrast-[1.05] brightness-[0.9] hover:grayscale-0 transition-all duration-700"
                   />
                   {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />

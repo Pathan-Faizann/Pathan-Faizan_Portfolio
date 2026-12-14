@@ -6,6 +6,7 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from "react";
+import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import HeroTitle from "./HeroTitle";
 import DownloadResumeButton from "@/components/ui/DownloadResumeButton";
@@ -143,14 +144,14 @@ const Hero = forwardRef<HeroHandle, HeroProps>(function Hero(
             <span className="block text-3xl sm:text-5xl pl-0 lg:pl-10 md:text-6xl lg:text-[4.5vw] text-[#666666]">
               FULL STACK
             </span>
-            <span className="block text-3xl sm:text-5xl ml-0 lg:ml-10 md:text-6xl lg:text-[4.5vw] text-[#666666] mb-6">
+            <span className="block text-3xl sm:text-5xl ml-0 lg:ml-10 md:text-6xl lg:text-[4.5vw] text-[#666666] mb-3!">
               DEVELOPER
             </span>
 
-            {/* Read CV Button - Left-aligned with DEVELOPER */}
+            {/* Natural Introduction & Read CV CTA - Left-aligned with DEVELOPER */}
             <div
               ref={subTextRef}
-              className="ml-0 lg:ml-10 mt-5! flex justify-center lg:justify-start font-sans font-normal normal-case tracking-normal select-auto"
+              className="ml-0 lg:ml-10 mt-4! flex flex-col items-center lg:items-start font-sans font-normal normal-case tracking-normal select-auto"
             >
               <DownloadResumeButton />
             </div>
@@ -173,10 +174,12 @@ const Hero = forwardRef<HeroHandle, HeroProps>(function Hero(
                   "linear-gradient(to bottom, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.35) 50%, transparent 100%)",
               }}
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/me.jpeg"
-              alt="Faizan Pathan Portrait"
+              alt="Faizan Pathan, Full Stack Web Developer portrait"
+              fill
+              priority
+              sizes="(max-width: 640px) 340px, (max-width: 1024px) 380px, 420px"
               className="w-full h-full object-cover filter brightness-[0.92] select-none pointer-events-none"
               style={{
                 maskImage:
