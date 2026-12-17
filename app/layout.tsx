@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/layout/SmoothScroll";
+import CustomCursor from "@/components/layout/CustomCursor";
 import {
   PERSON_NAME,
   SEO_KEYWORDS,
@@ -92,6 +93,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full bg-[#050505] text-[#f5f5f5] loading-lock">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <CustomCursor />
       </body>
     </html>
   );

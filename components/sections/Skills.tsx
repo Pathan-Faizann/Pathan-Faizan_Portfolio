@@ -28,7 +28,7 @@ const SKILL_CATEGORIES = [
     number: "02",
     title: "Backend & Database",
     highlight: "APIs & Persistence",
-    count: "8 Technologies",
+    count: "9 Technologies",
     description:
       "Architecting scalable server-side systems, RESTful microservices, secure authentication, and robust relational & NoSQL databases.",
     skills: [
@@ -38,6 +38,7 @@ const SKILL_CATEGORIES = [
       "Mongoose",
       "PostgreSQL",
       "Prisma",
+      "Redis",
       "JWT",
       "OAuth",
     ],

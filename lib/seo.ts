@@ -35,6 +35,7 @@ export const VERIFIED_SKILLS = [
   "PostgreSQL",
   "MongoDB",
   "Prisma ORM",
+  "Redis",
   "JWT Authentication",
   "OAuth",
   "API Integration",
@@ -59,5 +60,6 @@ export const SEO_KEYWORDS = [
   "PostgreSQL",
   "MongoDB",
   "Prisma ORM",
+  "Redis",
   "Parashift Technologies",
 ] as const;
